@@ -29,14 +29,14 @@ impl Day {
     pub(crate) fn process(&self, file: &str) -> i32 {
         let mut lines = self.read_lines(file);
         match self {
-            Day::Day1 => day1::Day1::process(&mut lines),
+            Day::Day1 => day1::Day1::process(&mut lines, |_| {}),
         }
     }
 
     pub(crate) fn process2(&self, file: &str) -> i32 {
         let mut lines = self.read_lines(file);
         match self {
-            Day::Day1 => day1::Day1::process2(&mut lines),
+            Day::Day1 => day1::Day1::process(&mut lines, |v| v.reverse()),
         }
     }
 

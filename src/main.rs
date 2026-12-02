@@ -2,19 +2,19 @@ use std::fs;
 use strum::Display;
 
 pub mod day1;
+mod day2;
 
 fn main() {
-    println!("Hello, world!");
-    let day = Day::Day1;
-    println!("{day} sample");
+    let day = Day::Day2;
+
     let result = day.process(SAMPLE);
-    println!("Result: {result}");
-    println!("{day} input");
+    println!("Result {day} sample: {result}");
+
     let result = day.process(INPUT);
-    println!("Result: {result}");
-    println!("{day} input");
+    println!("Result 2 {day}: {result}");
+
     let result = day.process2(INPUT);
-    println!("Result 2: {result}");
+    println!("Result 2 {day}: {result}");
 }
 
 const SAMPLE: &str = "sample.txt";
@@ -23,6 +23,7 @@ const INPUT: &str = "input.txt";
 #[derive(Copy, Clone, Display)]
 pub(crate) enum Day {
     Day1 = 1,
+    Day2 = 2,
 }
 
 impl Day {
@@ -30,6 +31,7 @@ impl Day {
         let mut lines = self.read_lines(file);
         match self {
             Day::Day1 => day1::Day1::process(&mut lines, |_| {}),
+            Day::Day2 => day2::Day2::process(&mut lines, |_| {}),
         }
     }
 
@@ -37,6 +39,7 @@ impl Day {
         let mut lines = self.read_lines(file);
         match self {
             Day::Day1 => day1::Day1::process(&mut lines, |v| v.reverse()),
+            Day::Day2 => day2::Day2::process(&mut lines, |v| v.reverse()),
         }
     }
 

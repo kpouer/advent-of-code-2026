@@ -13,6 +13,9 @@ fn main() {
     let result = day.process(INPUT);
     println!("Result 2 {day}: {result}");
 
+    let result = day.process2(SAMPLE);
+    println!("Result 2 {day} sample: {result}");
+
     let result = day.process2(INPUT);
     println!("Result 2 {day}: {result}");
 }
@@ -31,7 +34,7 @@ impl Day {
         let mut lines = self.read_lines(file);
         match self {
             Day::Day1 => day1::Day1::process(&mut lines, |_| {}),
-            Day::Day2 => day2::Day2::process(&mut lines, |_| {}),
+            Day::Day2 => day2::Day2::process(&lines[0], |s| s.chars().collect()),
         }
     }
 
@@ -39,7 +42,7 @@ impl Day {
         let mut lines = self.read_lines(file);
         match self {
             Day::Day1 => day1::Day1::process(&mut lines, |v| v.reverse()),
-            Day::Day2 => day2::Day2::process(&mut lines, |v| v.reverse()),
+            Day::Day2 => day2::Day2::process(&lines[0], |v| day2::Day2::transform(v)),
         }
     }
 
